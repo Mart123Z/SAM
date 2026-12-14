@@ -1,20 +1,7 @@
 /* SAM — site vitrine : menu, apparitions, mascotte, plans et flèche qui suit le scroll. */
 import { samSVG, samState } from "./sam.js?v=1";
 
-/* ---------- Réglages faciles à changer ---------- */
-/* Prix affichés (repris de la maquette « Abonnements »). */
-export const PRICES = {
-  mois: { pro: "0,99 €", ultra: "2,99 €", proSub: "par mois", ultraSub: "par mois", note: "Sans engagement, résiliable à tout moment." },
-  semestre: { pro: "5,49 €", ultra: "14,99 €", proSub: "pour 6 mois, soit 0,92 € par mois", ultraSub: "pour 6 mois, soit 2,50 € par mois", note: "Payé une fois pour 6 mois, idéal pour une période de partiels. Sans renouvellement automatique." },
-  an: { pro: "9,99 €", ultra: "24,99 €", proSub: "par an, soit 0,83 € par mois", ultraSub: "par an, soit 2,08 € par mois", note: "Payé une fois par an : Pro −16 %, Ultra −30 % par rapport au mensuel." }
-};
-/* Liens de paiement (Stripe, Lemon Squeezy…). Laisser vide tant que la vente n'est pas ouverte :
-   le bouton affiche alors « Bientôt disponible ». */
-const PAY = {
-  pro: { mois: "", semestre: "", an: "" },
-  ultra: { mois: "", semestre: "", an: "" }
-};
-const FREE_URL = "https://mart123z.github.io/admifreeble/";
+import { PRICES, PAY, FREE_URL } from "./offres.js?v=1";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -122,4 +109,4 @@ if (search) {
 }
 
 /* ---------- La flèche de SAM qui traverse la page (accueil) : voir trail.js ---------- */
-if ($("#home") && hero) import("./trail.js?v=6").then(m => m.startTrail(hero, still));
+if ($("#home") && hero) import("./trail.js?v=8").then(m => m.startTrail(hero, still));

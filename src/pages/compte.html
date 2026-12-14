@@ -1,0 +1,106 @@
+<!-- title: Mon compte · SAM -->
+<!-- description: Connecte-toi à ton compte Admifreeble, Scrollib, Mieseg et SAiM pour gérer ton abonnement et retrouver tes factures. -->
+<!-- nav: compte -->
+<!-- bodyclass: page-account -->
+<section class="page acct">
+  <div class="wrap">
+
+    <!-- Chargement -->
+    <div class="acct-state" data-view="loading">
+      <div class="acct-sam" data-sam-acct></div>
+      <p class="acct-wait">Un instant…</p>
+    </div>
+
+    <!-- Connexion / création de compte -->
+    <div class="acct-state" data-view="gate" hidden>
+      <div class="gate-card">
+        <button type="button" class="acct-sam" data-sam-acct aria-label="SAM"></button>
+        <h1>Mon compte</h1>
+        <p class="gate-sub">Le même compte pour Admifreeble, Scrollib, Mieseg et SAiM.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-mode="login" aria-selected="true">Se connecter</button>
+          <button type="button" role="tab" data-mode="signup" aria-selected="false">Créer un compte</button>
+        </div>
+        <form id="acct-form" novalidate>
+          <label for="f-user">Nom d’utilisateur</label>
+          <input id="f-user" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          <label for="f-pass">Mot de passe <button type="button" class="eye" id="f-eye">Afficher</button></label>
+          <input id="f-pass" name="pass" type="password" autocomplete="current-password" required>
+          <div id="f-confirm-row" hidden>
+            <label for="f-confirm">Confirme le mot de passe</label>
+            <input id="f-confirm" type="password" autocomplete="new-password">
+          </div>
+          <p class="hint" id="f-hint" hidden>3 à 24 caractères : lettres sans accent, chiffres, point, tiret ou _. Pas d’adresse e-mail : ton nom d’utilisateur suffit.</p>
+          <button class="btn btn-main" type="submit" id="f-submit">Se connecter</button>
+          <p class="form-msg" id="f-msg" role="alert"></p>
+        </form>
+        <p class="gate-foot">Mot de passe oublié ? Écris-nous depuis le bouton d’aide d’Admifreeble. <a href="questions.html#mot-de-passe">En savoir plus</a></p>
+      </div>
+    </div>
+
+    <!-- Espace connecté -->
+    <div class="acct-state" data-view="home" hidden>
+      <div class="acct-head">
+        <div>
+          <div class="label">Mon compte</div>
+          <h1>Bonjour <span class="grad-text" data-name></span></h1>
+        </div>
+        <button type="button" class="btn btn-line" id="sign-out">Se déconnecter</button>
+      </div>
+
+      <div class="acct-grid">
+        <article class="panel plan-now" id="plan-now">
+          <div class="label">Ton abonnement</div>
+          <div class="plan-row"><h2 data-plan-name>Free</h2><span class="chip-st" data-plan-status>Gratuit</span></div>
+          <p class="plan-desc" data-plan-desc>Tout l’essentiel pour réviser, sans payer.</p>
+          <dl class="plan-facts" data-plan-facts hidden></dl>
+          <div class="plan-actions" data-plan-actions></div>
+          <p class="plan-note" data-plan-note></p>
+        </article>
+
+        <article class="panel apps-panel">
+          <div class="label">Tes applis</div>
+          <div class="apps-grid">
+            <a href="{{url:scr}}">{{ico:scr}}<span>Scrollib</span></a>
+            <a href="{{url:adm}}">{{ico:adm}}<span>Admifreeble</span></a>
+            <a href="{{url:mie}}">{{ico:mie}}<span>Mieseg</span></a>
+            <a href="{{url:saim}}">{{ico:saim}}<span>SAiM</span></a>
+          </div>
+        </article>
+      </div>
+
+      <section class="panel" id="formules">
+        <div class="panel-head">
+          <div><div class="label">Changer de formule</div><h2>Choisis ton plan</h2></div>
+          <div class="toggle" role="group" aria-label="Période de facturation">
+            <button type="button" data-period="mois">Mensuel</button>
+            <button type="button" data-period="semestre">Semestre</button>
+            <button type="button" data-period="an">Annuel</button>
+          </div>
+        </div>
+        <div class="mini-plans" data-mini-plans></div>
+        <p class="plan-note" data-bill-note></p>
+      </section>
+
+      <section class="panel" id="factures">
+        <div class="label">Factures</div>
+        <h2>Tes factures</h2>
+        <div data-invoices><p class="empty">Aucune facture pour l’instant.</p></div>
+      </section>
+
+      <section class="panel" id="securite">
+        <div class="label">Sécurité</div>
+        <h2>Changer de mot de passe</h2>
+        <form id="pw-form" class="pw-form" novalidate>
+          <div><label for="pw-old">Mot de passe actuel</label><input id="pw-old" type="password" autocomplete="current-password" required></div>
+          <div><label for="pw-new">Nouveau mot de passe</label><input id="pw-new" type="password" autocomplete="new-password" required></div>
+          <button class="btn btn-line" type="submit">Changer</button>
+          <p class="form-msg" id="pw-msg" role="alert"></p>
+        </form>
+        <p class="plan-note">Pour supprimer ton compte et tes données, écris-nous depuis le bouton d’aide d’Admifreeble. <a href="confidentialite.html">Tes droits sur tes données</a></p>
+      </section>
+    </div>
+  </div>
+</section>
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/compte.js?v=1"></script>

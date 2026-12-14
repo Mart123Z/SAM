@@ -96,7 +96,7 @@ def main():
         for k in ("title", "description", "bodyclass"):
             out = out.replace("{{" + k + "}}", meta.get(k, ""))
         out = out.replace("{{content}}", body).replace("{{sprite}}", sprite())
-        for n in ("accueil", "abonnements", "questions"):
+        for n in ("accueil", "abonnements", "questions", "compte"):
             out = out.replace("{{cur:" + n + "}}", ' aria-current="page"' if nav == n else "")
         for n in ("mentions", "confidentialite", "cookies", "cgu", "cgv"):
             out = out.replace("{{lcur:" + n + "}}", ' aria-current="page"' if nav == n else "")
