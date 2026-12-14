@@ -53,7 +53,6 @@ const gateUI = createGate({
     resetPassword: e => sendPasswordResetEmail(auth, e),
     signOut: () => signOut(auth)
   },
-  onParentName: n => { pendingParentName = n; },
   /* Même document de départ que celui créé par Admifreeble */
   onStudentCreated: (u, name) => setDoc(doc(db, "users", u.uid), { name, created: serverTimestamp(), data: {} }, { merge: true }).catch(() => {})
 });
