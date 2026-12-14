@@ -148,7 +148,7 @@ if (home && trailBox && hero) {
     }
     return d;
   };
-  const width = l => l >= taper ? wEnd : wEnd + (w0 - wEnd) * (1 + Math.cos(Math.PI * l / taper)) / 2;
+  const width = () => w0;
 
   function build() {
     const face = hero.querySelector(".pD"), arrow = hero.querySelector(".pR");
@@ -170,9 +170,10 @@ if (home && trailBox && hero) {
 
     const secs = $$("[data-trail]", home).slice(1);
     const wrapW = Math.min(1180, W - 40), gut = (W - wrapW) / 2;
-    const L = Math.max(12, gut / 2), R = W - L;
+    const L = Math.max(w0 / 2 + 1, gut / 2), R = W - L;
     TX = Math.max(8, L * .8);
-    wEnd = W < 700 ? 3.5 : 6; taper = W < 700 ? 420 : 700;
+    /* Le trait garde l'épaisseur du logo sur toute la page */
+    wEnd = w0; taper = 0;
     const pts = [tip, [tip[0] + dx * w0 * 2.2, tip[1] + dy * w0 * 2.2]];
     const heroSec = hero.closest("section"), hBot = top(heroSec) + heroSec.offsetHeight;
     pts.push([tip[0] + (R - tip[0]) * .55, tip[1] + 30], [R - 25, tip[1] + 150], [R, tip[1] + 300], [R, hBot - 80]);
@@ -180,8 +181,8 @@ if (home && trailBox && hero) {
       const side = i % 2 ? R : L;
       const y0 = top(s), h = s.offsetHeight;
       if (s.hasAttribute("data-trail-end")) { pts.push([side, y0 - 30], [W / 2 + (side === L ? -120 : 120), y0 + 20], [W / 2, y0 + 62]); return; }
-      if (s.classList.contains("app") && gut >= 70) {
-        const cy = y0 + h * .42, b = Math.min(30, gut * .22), c = b * .45, dir = side === L ? 1 : -1;
+      if (s.classList.contains("app") && gut >= w0 * 4.5) {
+        const cy = y0 + h * .42, b = Math.min(42, gut * .3), c = b * .45, dir = side === L ? 1 : -1;
         pts.push([side, y0 + 50]);
         for (let j = 1; j < 16; j++) { const t = (j / 16) * 2 * Math.PI; pts.push([side - dir * b * Math.cos(t), cy + c * (t - Math.PI) - b * Math.sin(t)]); }
         pts.push([side, y0 + h - 50]);
