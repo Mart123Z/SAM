@@ -194,18 +194,23 @@
         <div class="label">En vidéo</div>
         <h2>SAM en action</h2>
       </div>
-      <!-- ZONE VIDÉO
-           Pour mettre la vidéo publicitaire : déposer le fichier dans le dossier video/ (par ex. video/sam.mp4)
-           puis remplacer le bloc .video-empty ci-dessous par :
-           <video src="video/sam.mp4" poster="video/sam.jpg" controls playsinline preload="none"></video>
-           (ou un <iframe> YouTube / Vimeo). -->
+      <!-- ZONE VIDÉO (js/video.js)
+           Ordinateur : vidéo horizontale video/pub-pc-2.mp4 (16:9).
+           Téléphone (écran de 700 px de large ou moins) : vidéo verticale video/pub-mobile.mp4 (9:16).
+           Compte administrateur, sur ordinateur : boutons pour passer de la version 1 (video/pub-pc-1.mp4) à la version 2.
+           Pour changer de vidéo : remplacer le fichier dans video/ (et son image .jpg du même nom). -->
       <div class="video-frame reveal" id="video-frame">
-        <div class="video-empty">
-          <div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></div>
-          <b>La vidéo arrive bientôt</b>
-          <span>Elle montrera SAM et les quatre applications en action.</span>
+        <video id="pub-video" src="video/pub-pc-2.mp4" poster="video/pub-pc-2.jpg" controls playsinline preload="none"></video>
+      </div>
+      <div class="video-admin" id="video-admin" hidden>
+        <span>Admin · vidéo affichée sur ordinateur</span>
+        <div class="video-switch" role="group" aria-label="Version de la vidéo">
+          <button type="button" data-pub="1" aria-pressed="false">Version 1</button>
+          <button type="button" data-pub="2" aria-pressed="true">Version 2</button>
         </div>
       </div>
+      <script src="js/firebase-config.js"></script>
+      <script type="module" src="js/video.js?v=1"></script>
     </div>
   </section>
 
