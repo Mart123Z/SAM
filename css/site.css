@@ -95,6 +95,7 @@ p{margin:0}
 .trail svg{position:absolute;left:0;top:0;overflow:visible}
 .trail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .home > section{position:relative;z-index:1}
+.home > .hero{z-index:auto}
 
 /* ---------- SAM (mascotte animée par js/sam.js) ---------- */
 svg.sam{overflow:visible;display:block}
@@ -105,6 +106,8 @@ svg.sam .sg1{stop-color:var(--g1)}svg.sam .sg2{stop-color:var(--g2)}svg.sam .sg3
 .hero-sam{width:min(300px,62vw);aspect-ratio:1;margin:0 auto 18px;border:0;background:none;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
 .hero-sam::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g2) 18%,transparent),transparent 66%);z-index:-1}
 .hero-sam svg{width:100%;height:100%}
+/* La flèche du logo est remplacée par celle du trait qui descend la page */
+.hero-sam.has-trail .pR{visibility:hidden}
 .hero-hint{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
 .hero h1{font-size:clamp(44px,7.4vw,92px);max-width:13ch;margin:0 auto}
 .hero .lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:640px;margin:22px auto 0}

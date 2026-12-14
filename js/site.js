@@ -43,7 +43,7 @@ if ("IntersectionObserver" in window && !still) {
 /* ---------- SAM ---------- */
 const hero = $("#hero-sam");
 if (hero) {
-  hero.innerHTML = samSVG(still ? "" : "draw");
+  hero.innerHTML = samSVG();
   hero.addEventListener("click", () => samState(hero, "wake"));
 }
 const stage = $("#stage-sam");
@@ -121,46 +121,66 @@ if (search) {
   if (location.hash) { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
 }
 
-/* ---------- La flèche qui suit le scroll (page d'accueil) ---------- */
+/* ---------- La flèche de SAM qui s'étire le long de la page (accueil) ----------
+   Le trait du visage de SAM continue : sa flèche quitte le logo et descend en suivant le scroll.
+   Le trait part à l'épaisseur du logo puis s'affine. */
 const home = $("#home"), trailBox = $(".trail");
-if (home && trailBox) {
+if (home && trailBox && hero) {
   const NS = "http://www.w3.org/2000/svg";
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const COL = () => dark.matches
     ? { adm: "#E4596D", scr: "#B9A4F2", mie: "#8DB4EE", cyc: ["#E4596D", "#B9A4F2", "#8DB4EE"] }
     : { adm: "#A3172C", scr: "#5B3FA0", mie: "#1F4E8C", cyc: ["#A3172C", "#5B3FA0", "#1F4E8C"] };
-  let svg, ghost, line, head1, grad, samples = [], total = 0, shown = 0, target = 0, W = 0, H = 0;
+  const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  /* Flèche du logo SAiM (repère du logo) : pointe et deux branches */
+  const TIP = [66.24, 24.41], WING = [[56.26, 25.07], [61.30, 15.72]];
+  let svg, line, rib, head1, samples = [], total = 0, shown = 0, target = 0, W = 0, H = 0;
+  let w0 = 20, wEnd = 6, taper = 600, wings = null;
 
-  /* Courbe lisse passant par tous les points (Catmull-Rom -> Bézier). */
+  /* Courbe lisse (Catmull-Rom), tangentes horizontales bornées pour rester dans la marge */
+  let TX = 1e9;
   const smooth = pts => {
+    const tan = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return [Math.max(-TX, Math.min(TX, (b[0] - a[0]) / 6)), (b[1] - a[1]) / 6]; };
     let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
     for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-      d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      const p1 = pts[i], p2 = pts[i + 1], m1 = tan(i), m2 = tan(i + 1);
+      d += `C${(p1[0] + m1[0]).toFixed(1)} ${(p1[1] + m1[1]).toFixed(1)} ${(p2[0] - m2[0]).toFixed(1)} ${(p2[1] - m2[1]).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
     }
     return d;
   };
+  const width = l => l >= taper ? wEnd : wEnd + (w0 - wEnd) * (1 + Math.cos(Math.PI * l / taper)) / 2;
 
   function build() {
+    const face = hero.querySelector(".pD"), arrow = hero.querySelector(".pR");
+    if (!face || !arrow) return;
     W = home.clientWidth; H = home.scrollHeight;
-    const secs = $$("[data-trail]", home);
     const hb = home.getBoundingClientRect();
     const top = el => el.getBoundingClientRect().top - hb.top;
+    /* Pointe et direction de la flèche du logo, en coordonnées de la page */
+    const m = arrow.getScreenCTM();
+    const toPage = ([x, y]) => { const q = new DOMPoint(x, y).matrixTransform(m); return [q.x - hb.left, q.y - hb.top]; };
+    const tip = toPage(TIP), wa = toPage(WING[0]), wb = toPage(WING[1]);
+    const unit = Math.hypot(...[0, 1].map(k => toPage([1, 0])[k] - toPage([0, 0])[k]));
+    w0 = 8.46 * unit;
+    /* Direction du trait à la pointe : bissectrice des deux branches, retournée */
+    let dx = tip[0] - (wa[0] + wb[0]) / 2, dy = tip[1] - (wa[1] + wb[1]) / 2; const dm = Math.hypot(dx, dy); dx /= dm; dy /= dm;
+    /* Branches exprimées dans le repère (direction, normale) pour les garder quand le trait tourne */
+    const nx = -dy, ny = dx, rel = p => [(p[0] - tip[0]) * dx + (p[1] - tip[1]) * dy, (p[0] - tip[0]) * nx + (p[1] - tip[1]) * ny];
+    wings = [rel(wa), rel(wb)];
+
+    const secs = $$("[data-trail]", home).slice(1);
     const wrapW = Math.min(1180, W - 40), gut = (W - wrapW) / 2;
-    const L = Math.max(10, gut / 2), R = W - L, wide = gut >= 70, r = Math.min(34, gut * .32);
-    const pts = [];
-    /* Départ : la flèche de SAM, dans le héros */
-    const hs = $("#hero-sam"); let side = R;
-    if (hs) { const b = hs.getBoundingClientRect(); const x = b.left - hb.left, y = b.top - hb.top; pts.push([x + b.width * .74, y + b.height * .2], [x + b.width * 1.02, y + b.height * .02], [Math.min(R, x + b.width * 1.5), y + b.height * .3]); }
+    const L = Math.max(12, gut / 2), R = W - L;
+    TX = Math.max(8, L * .8);
+    wEnd = W < 700 ? 3.5 : 6; taper = W < 700 ? 420 : 700;
+    const pts = [tip, [tip[0] + dx * w0 * 2.2, tip[1] + dy * w0 * 2.2]];
+    const heroSec = hero.closest("section"), hBot = top(heroSec) + heroSec.offsetHeight;
+    pts.push([tip[0] + (R - tip[0]) * .55, tip[1] + 30], [R - 25, tip[1] + 150], [R, tip[1] + 300], [R, hBot - 80]);
     secs.forEach((s, i) => {
-      if (i === 0) { const y0 = top(s), h = s.offsetHeight; pts.push([R, y0 + h * .55], [R, y0 + h - 40]); return; }
-      side = i % 2 ? L : R;
-      const y0 = top(s), h = s.offsetHeight, end = s.hasAttribute("data-trail-end");
-      if (end) { pts.push([side, y0 - 30], [W / 2 + (side === L ? -120 : 120), y0 + 20], [W / 2, y0 + 62]); return; }
-      const app = s.classList.contains("app");
-      if (app && wide) {
-        /* Une boucle, comme dans les logos (cycloïde allongée : le trait descend, fait un tour et repart) */
+      const side = i % 2 ? R : L;
+      const y0 = top(s), h = s.offsetHeight;
+      if (s.hasAttribute("data-trail-end")) { pts.push([side, y0 - 30], [W / 2 + (side === L ? -120 : 120), y0 + 20], [W / 2, y0 + 62]); return; }
+      if (s.classList.contains("app") && gut >= 70) {
         const cy = y0 + h * .42, b = Math.min(30, gut * .22), c = b * .45, dir = side === L ? 1 : -1;
         pts.push([side, y0 + 50]);
         for (let j = 1; j < 16; j++) { const t = (j / 16) * 2 * Math.PI; pts.push([side - dir * b * Math.cos(t), cy + c * (t - Math.PI) - b * Math.sin(t)]); }
@@ -172,50 +192,65 @@ if (home && trailBox) {
     trailBox.innerHTML = "";
     svg = document.createElementNS(NS, "svg");
     svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const c = COL(), defs = document.createElementNS(NS, "defs");
-    grad = document.createElementNS(NS, "linearGradient");
+    const c = COL(), defs = document.createElementNS(NS, "defs"), grad = document.createElementNS(NS, "linearGradient");
     Object.entries({ id: "trailg", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 0, y2: H }).forEach(([k, v]) => grad.setAttribute(k, v));
-    let k = 0;
-    const stops = [];
+    /* Même couleur que le logo à l'endroit où part la flèche, puis la couleur de chaque section */
+    const stops = [[tip[1] / H, mix(c.cyc[0], c.cyc[1], .83)]];
+    let k = 1;
     secs.forEach(s => {
-      const key = s.dataset.trail, y = top(s), h = s.offsetHeight;
-      if (key === "saim") { [0, .5, 1].forEach(f => stops.push([(y + h * f) / H, c.cyc[k++ % 3]])); }
-      else stops.push([(y + h * .25) / H, c[key]], [(y + h * .75) / H, c[key]]);
+      const key = s.dataset.trail, y = top(s), hh = s.offsetHeight;
+      if (key === "saim") [0, .5, 1].forEach(f => stops.push([(y + hh * f) / H, c.cyc[k++ % 3]]));
+      else stops.push([(y + hh * .25) / H, c[key]], [(y + hh * .75) / H, c[key]]);
     });
     stops.sort((a, b) => a[0] - b[0]).forEach(([o, col]) => { const st = document.createElementNS(NS, "stop"); st.setAttribute("offset", Math.max(0, Math.min(1, o)).toFixed(4)); st.setAttribute("stop-color", col); grad.appendChild(st); });
     defs.appendChild(grad); svg.appendChild(defs);
-    const sw = W < 700 ? 3.5 : 6;
-    ghost = document.createElementNS(NS, "path"); ghost.setAttribute("d", d); ghost.setAttribute("stroke", "url(#trailg)"); ghost.setAttribute("stroke-width", sw * .5); ghost.setAttribute("stroke-dasharray", "1 12"); ghost.setAttribute("opacity", ".35");
-    line = document.createElementNS(NS, "path"); line.setAttribute("d", d); line.setAttribute("stroke", "url(#trailg)"); line.setAttribute("stroke-width", sw);
-    head1 = document.createElementNS(NS, "path"); head1.setAttribute("stroke", "url(#trailg)"); head1.setAttribute("stroke-width", sw);
-    svg.append(ghost, line, head1); trailBox.appendChild(svg);
+    line = document.createElementNS(NS, "path"); line.setAttribute("d", d); line.setAttribute("stroke", "url(#trailg)"); line.setAttribute("stroke-width", wEnd);
+    rib = document.createElementNS(NS, "path"); rib.style.fill = "url(#trailg)"; rib.style.stroke = "none";
+    head1 = document.createElementNS(NS, "path"); head1.setAttribute("stroke", "url(#trailg)");
+    svg.append(rib, line, head1); trailBox.appendChild(svg);
     total = line.getTotalLength();
-    line.style.strokeDasharray = `${total} ${total + 50}`;
-    /* Échantillons : pour chaque longueur, la hauteur la plus basse atteinte jusque-là */
     samples = []; let ym = -1;
-    for (let i = 0; i <= 600; i++) { const l = total * i / 600, p = line.getPointAtLength(l); ym = Math.max(ym, p.y); samples.push([l, ym]); }
-    shown = still ? total : Math.min(shown, total);
+    for (let i = 0; i <= 800; i++) { const l = total * i / 800, p = line.getPointAtLength(l); ym = Math.max(ym, p.y); samples.push([l, ym]); }
+    hero.classList.add("has-trail");
     computeTarget(); if (still) shown = total; paint();
   }
 
   function computeTarget() {
     if (still) { target = total; return; }
-    const y = scrollY + innerHeight * .62 - (home.getBoundingClientRect().top + scrollY);
-    let lo = 0, hi = samples.length - 1;
     if (!samples.length) return;
-    if (y <= samples[0][1]) { target = 0; return; }
+    const y = scrollY + innerHeight * .62 - (home.getBoundingClientRect().top + scrollY);
+    if (scrollY < 4 || y <= samples[0][1]) { target = 0; return; }
+    let lo = 0, hi = samples.length - 1;
     while (lo < hi) { const m = (lo + hi) >> 1; if (samples[m][1] < y) lo = m + 1; else hi = m; }
     target = samples[lo][0];
   }
 
+  /* Partie épaisse du début : un ruban qui s'affine (un trait SVG ne peut pas changer d'épaisseur) */
+  function ribbon(upTo) {
+    if (upTo < .5) return "";
+    const n = Math.max(2, Math.ceil(upTo / 5)), left = [], right = [];
+    for (let i = 0; i <= n; i++) {
+      const l = upTo * i / n, p = line.getPointAtLength(l), q = line.getPointAtLength(Math.min(total, l + .5)), o = line.getPointAtLength(Math.max(0, l - .5));
+      let tx = q.x - o.x, ty = q.y - o.y; const tm = Math.hypot(tx, ty) || 1; tx /= tm; ty /= tm;
+      const hw = width(l) / 2;
+      left.push(`${(p.x - ty * hw).toFixed(1)} ${(p.y + tx * hw).toFixed(1)}`); right.push(`${(p.x + ty * hw).toFixed(1)} ${(p.y - tx * hw).toFixed(1)}`);
+    }
+    return "M" + left.join("L") + "L" + right.reverse().join("L") + "Z";
+  }
+
   function paint() {
     if (!line) return;
-    const L = Math.max(0.01, shown);
-    line.style.strokeDasharray = `${L} ${total + 50}`; line.style.strokeDashoffset = "0";
-    const a = line.getPointAtLength(L), b = line.getPointAtLength(Math.max(0, L - 6));
-    let dx = a.x - b.x, dy = a.y - b.y; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
-    const s = W < 700 ? 11 : 17, wx = -dy, wy = dx;
-    head1.setAttribute("d", shown < 4 ? "" : `M${(a.x - dx * s + wx * s * .8).toFixed(1)} ${(a.y - dy * s + wy * s * .8).toFixed(1)}L${a.x.toFixed(1)} ${a.y.toFixed(1)}L${(a.x - dx * s - wx * s * .8).toFixed(1)} ${(a.y - dy * s - wy * s * .8).toFixed(1)}`);
+    const Lg = Math.max(0, shown);
+    rib.setAttribute("d", ribbon(Math.min(Lg, taper)));
+    if (Lg > taper) { line.style.visibility = ""; line.style.strokeDasharray = `${Lg - taper} ${total * 2}`; line.style.strokeDashoffset = String(-taper); }
+    else line.style.visibility = "hidden";
+    /* Pointe : mêmes branches que le logo, tournées dans la direction du trait, à l'échelle de l'épaisseur */
+    const a = line.getPointAtLength(Lg), b = line.getPointAtLength(Math.max(0, Lg - 3)), f = line.getPointAtLength(Math.min(total, Lg + 3));
+    let dx = Lg < 3 ? f.x - a.x : a.x - b.x, dy = Lg < 3 ? f.y - a.y : a.y - b.y; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    const w = width(Lg), sc = Math.max(w / w0, .62), nx = -dy, ny = dx;
+    const P = ([u, v]) => `${(a.x + (u * dx + v * nx) * sc).toFixed(1)} ${(a.y + (u * dy + v * ny) * sc).toFixed(1)}`;
+    head1.setAttribute("stroke-width", w.toFixed(2));
+    head1.setAttribute("d", `M${P(wings[0])}L${a.x.toFixed(1)} ${a.y.toFixed(1)}L${P(wings[1])}`);
   }
 
   let raf = 0;
@@ -230,5 +265,5 @@ if (home && trailBox) {
   addEventListener("resize", rebuild);
   dark.addEventListener && dark.addEventListener("change", rebuild);
   if ("ResizeObserver" in window) new ResizeObserver(rebuild).observe(home);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); kick(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => { build(); kick(); }));
 }
