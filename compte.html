@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/spectral-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 <script>document.documentElement.classList.remove("no-js")</script>
 </head>
 <body class="page-account">
@@ -60,12 +60,18 @@
         <button type="button" class="acct-sam" data-sam-acct aria-label="SAM"></button>
         <h1>Mon compte</h1>
         <p class="gate-sub">Le même compte pour Admifreeble, Scrollib, Mieseg et SAiM.</p>
-        <div class="tabs" role="tablist">
+        <div class="tabs tabs3" role="tablist">
           <button type="button" role="tab" data-mode="login" aria-selected="true">Se connecter</button>
-          <button type="button" role="tab" data-mode="signup" aria-selected="false">Créer un compte</button>
+          <button type="button" role="tab" data-mode="signup" aria-selected="false">Compte élève</button>
+          <button type="button" role="tab" data-mode="parent" aria-selected="false">Compte parent</button>
         </div>
+        <p class="hint mode-hint" id="f-mode-hint" hidden></p>
         <form id="acct-form" novalidate>
-          <label for="f-user">Nom d’utilisateur</label>
+          <div id="f-pname-row" hidden>
+            <label for="f-pname">Ton prénom ou « Maman », « Papa »…</label>
+            <input id="f-pname" maxlength="80" autocomplete="given-name">
+          </div>
+          <label for="f-user" id="f-user-label">Nom d’utilisateur ou e-mail (parent)</label>
           <input id="f-user" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
           <label for="f-pass">Mot de passe <button type="button" class="eye" id="f-eye">Afficher</button></label>
           <input id="f-pass" name="pass" type="password" autocomplete="current-password" required>
@@ -77,7 +83,7 @@
           <button class="btn btn-main" type="submit" id="f-submit">Se connecter</button>
           <p class="form-msg" id="f-msg" role="alert"></p>
         </form>
-        <p class="gate-foot">Mot de passe oublié ? Écris-nous depuis le bouton d’aide d’Admifreeble. <a href="questions.html#mot-de-passe">En savoir plus</a></p>
+        <p class="gate-foot">Mot de passe oublié ? Élève : écris-nous depuis le bouton d’aide d’Admifreeble. Parent : <button type="button" class="linkbtn" id="f-reset">reçois un lien par e-mail</button>.</p>
       </div>
     </div>
 
@@ -88,7 +94,7 @@
           <div class="label">Mon compte</div>
           <h1>Bonjour <span class="grad-text" data-name></span></h1>
         </div>
-        <button type="button" class="btn btn-line" id="sign-out">Se déconnecter</button>
+        <button type="button" class="btn btn-line" data-sign-out>Se déconnecter</button>
       </div>
 
       <div class="acct-grid">
@@ -125,6 +131,18 @@
         <p class="plan-note" data-bill-note></p>
       </section>
 
+      <section class="panel" id="mes-parents" data-student-only>
+        <div class="label">Mes parents</div>
+        <h2>Les parents qui suivent ton compte</h2>
+        <p class="plan-note">Un parent relié voit tes notes Mieseg et ton abonnement, et peut t’abonner. Il ne peut rien modifier. Tu peux retirer son accès quand tu veux.</p>
+        <ul class="people" data-parents-list><li class="empty">Aucun parent relié.</li></ul>
+        <form id="code-form" class="code-form" novalidate>
+          <div><label for="code-in">Code parent</label><input id="code-in" placeholder="ex. K7P2-M9QX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9"></div>
+          <button class="btn btn-line" type="submit">Relier ce parent</button>
+          <p class="form-msg" id="code-msg" role="alert"></p>
+        </form>
+      </section>
+
       <section class="panel" id="factures">
         <div class="label">Factures</div>
         <h2>Tes factures</h2>
@@ -143,10 +161,59 @@
         <p class="plan-note">Pour supprimer ton compte et tes données, écris-nous depuis le bouton d’aide d’Admifreeble. <a href="confidentialite.html">Tes droits sur tes données</a></p>
       </section>
     </div>
+    <!-- Espace parent -->
+    <div class="acct-state" data-view="parent" hidden>
+      <div class="acct-head">
+        <div>
+          <div class="label">Espace parent</div>
+          <h1>Bonjour <span class="grad-text" data-pname></span></h1>
+        </div>
+        <button type="button" class="btn btn-line" data-sign-out>Se déconnecter</button>
+      </div>
+
+      <div class="acct-grid">
+        <article class="panel code-panel">
+          <div class="label">Ton code parent</div>
+          <div class="code-big" data-pcode>········</div>
+          <p class="plan-note">Donne ce code à ton enfant : dans son espace « Mon compte », rubrique « Mes parents », il l’entre pour te relier à son compte. C’est lui qui donne son accord.</p>
+          <button type="button" class="btn btn-line" id="copy-code">Copier le code</button>
+        </article>
+        <article class="panel">
+          <div class="label">Nouveau</div>
+          <h2>Créer le compte de ton enfant</h2>
+          <p class="plan-note">Il servira pour Admifreeble, Scrollib, Mieseg et SAiM, et sera relié à ton espace parent.</p>
+          <form id="kid-form" class="kid-form" novalidate>
+            <div><label for="kid-user">Nom d’utilisateur de l’enfant</label><input id="kid-user" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label for="kid-pass">Mot de passe à lui transmettre</label><div class="p-pass"><input id="kid-pass" autocomplete="off"><button type="button" class="btn btn-line" id="kid-gen">Générer</button></div></div>
+            <button class="btn btn-main" type="submit">Créer son compte</button>
+            <p class="form-msg" id="kid-msg" role="alert"></p>
+          </form>
+          <pre class="creds" id="kid-creds" hidden></pre>
+        </article>
+      </div>
+
+      <section class="panel">
+        <div class="label">Mes enfants</div>
+        <h2>Les comptes que tu suis</h2>
+        <div class="kids" data-kids><p class="empty">Aucun enfant relié pour l’instant.</p></div>
+        <p class="plan-note" data-kids-note></p>
+      </section>
+
+      <section class="panel">
+        <div class="label">Sécurité</div>
+        <h2>Changer de mot de passe</h2>
+        <form id="ppw-form" class="pw-form" novalidate>
+          <div><label for="ppw-old">Mot de passe actuel</label><input id="ppw-old" type="password" autocomplete="current-password" required></div>
+          <div><label for="ppw-new">Nouveau mot de passe</label><input id="ppw-new" type="password" autocomplete="new-password" required></div>
+          <button class="btn btn-line" type="submit">Changer</button>
+          <p class="form-msg" id="ppw-msg" role="alert"></p>
+        </form>
+      </section>
+    </div>
   </div>
 </section>
 <script src="js/firebase-config.js"></script>
-<script type="module" src="js/compte.js?v=3"></script>
+<script type="module" src="js/compte.js?v=5"></script>
 
 </main>
 
