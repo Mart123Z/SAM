@@ -5,7 +5,7 @@
 <div class="home" id="home">
   <div class="trail" aria-hidden="true"></div>
 
-  <section class="hero" data-trail="saim">
+  <section class="hero" data-route="R">
     <div class="wrap">
       <button class="hero-sam" id="hero-sam" type="button" aria-label="SAM, la mascotte. Touche-le pour le réveiller."></button>
       <div class="hero-hint">Touche SAM</div>
@@ -24,7 +24,7 @@
     </div>
   </section>
 
-  <section class="app" id="applis" data-app="scrollib" data-trail="scr" style="--c:var(--scr);--t:var(--scr-t)">
+  <section class="app" id="applis" data-route="L" data-color="scr" style="--c:var(--scr);--t:var(--scr-t)">
     <div class="wrap">
       <div class="app-text reveal">
         <div class="app-name">{{ico:scr}}<div><h2>Scrollib</h2><div class="label">Réviser en scrollant</div></div></div>
@@ -50,7 +50,7 @@
     </div>
   </section>
 
-  <section class="app flip" id="admifreeble" data-trail="adm" style="--c:var(--adm);--t:var(--adm-t)">
+  <section class="app flip" id="admifreeble" data-route="R" data-color="adm" style="--c:var(--adm);--t:var(--adm-t)">
     <div class="wrap">
       <div class="app-text reveal">
         <div class="app-name">{{ico:adm}}<div><h2>Admifreeble</h2><div class="label">Les cours et les révisions</div></div></div>
@@ -78,7 +78,7 @@
     </div>
   </section>
 
-  <section class="app" id="mieseg" data-trail="mie" style="--c:var(--mie);--t:var(--mie-t)">
+  <section class="app" id="mieseg" data-route="L" data-color="mie" style="--c:var(--mie);--t:var(--mie-t)">
     <div class="wrap">
       <div class="app-text reveal">
         <div class="app-name">{{ico:mie}}<div><h2>Mieseg</h2><div class="label">Tes notes et tes moyennes</div></div></div>
@@ -104,7 +104,7 @@
     </div>
   </section>
 
-  <section class="app flip" id="saim" data-trail="saim" style="--c:var(--scr);--t:var(--soft)">
+  <section class="app flip" id="saim" data-route="R" data-color="scr" style="--c:var(--scr);--t:var(--soft)">
     <div class="wrap">
       <div class="app-text reveal">
         <div class="app-name">{{ico:saim}}<div><h2 class="grad-text">SAiM</h2><div class="label">SAM, ton assistant de révision</div></div></div>
@@ -132,9 +132,9 @@
     </div>
   </section>
 
-  <section class="mascot" id="sam" data-trail="saim">
+  <section class="mascot" id="sam" data-route="loop">
     <div class="wrap">
-      <div class="stage reveal"><button type="button" id="stage-sam" aria-label="Fais réagir SAM"></button></div>
+      <div class="stage" data-loop><button type="button" id="stage-sam" aria-label="Fais réagir SAM"></button></div>
       <div class="reveal">
         <div class="label">La mascotte</div>
         <h2 style="margin-top:12px">Voici <span class="grad-text">SAM.</span></h2>
@@ -153,20 +153,22 @@
     </div>
   </section>
 
-  <section class="one" data-trail="saim">
+  <section class="ring-sec" data-route="loop">
     <div class="wrap">
-      <div class="one-card reveal">
-        <div>
-          <div class="label">Un seul compte</div>
-          <h2 style="margin-top:12px">Tu te connectes une fois. <span class="grad-text">Tout suit.</span></h2>
-          <p>Le même identifiant ouvre les quatre applications, sur ton téléphone comme sur ton ordinateur. Ta progression, tes notes et tes conversations avec SAM restent synchronisées.</p>
+      <div class="ring" data-loop>
+        <div class="label">Un seul compte</div>
+        <div class="ring-apps">
+          <a href="{{url:scr}}" aria-label="Ouvrir Scrollib">{{ico:scr}}</a>
+          <a href="{{url:adm}}" aria-label="Ouvrir Admifreeble">{{ico:adm}}</a>
+          <a href="{{url:mie}}" aria-label="Ouvrir Mieseg">{{ico:mie}}</a>
+          <a href="{{url:saim}}" aria-label="Ouvrir SAiM">{{ico:saim}}</a>
         </div>
-        <div class="orbit">{{ico:scr}}{{ico:adm}}{{ico:mie}}{{ico:saim}}</div>
+        <p>Tout suit,<br>partout.</p>
       </div>
     </div>
   </section>
 
-  <section class="plans-sec" data-trail="saim">
+  <section class="plans-sec" data-route="R" data-color="scr">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="label">Abonnements</div>
@@ -186,17 +188,7 @@
     </div>
   </section>
 
-  <section class="final" data-trail="saim">
-    <div class="wrap reveal">
-      <h2>Prêt à faire monter <span class="grad-text">ta moyenne ?</span></h2>
-      <div class="cta">
-        <a class="btn btn-main" href="{{url:adm}}">Commencer gratuitement</a>
-        <a class="btn btn-line" href="questions.html">Une question ?</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="video" id="video" data-trail="saim" data-trail-end>
+  <section class="video" id="video" data-route="L" data-color="mie">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="label">En vidéo</div>
@@ -213,6 +205,17 @@
           <b>La vidéo arrive bientôt</b>
           <span>Elle montrera SAM et les quatre applications en action.</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" data-route="end">
+    <div class="wrap">
+      <div class="end-sam" data-end aria-hidden="true"></div>
+      <h2 class="reveal">Prêt à faire monter <span class="grad-text">ta moyenne ?</span></h2>
+      <div class="cta reveal">
+        <a class="btn btn-main" href="{{url:adm}}">Commencer gratuitement</a>
+        <a class="btn btn-line" href="questions.html">Une question ?</a>
       </div>
     </div>
   </section>
