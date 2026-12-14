@@ -14,6 +14,7 @@ import { samSVG, samState } from "./sam.js?v=1";
 import { PRICES, PAY, PORTAL } from "./offres.js?v=1";
 
 const DOMAIN = "fiches-ieseg.example.com";   // même règle qu'Admifreeble : identifiant + adresse fictive
+const ADMIN = "mat";                         // compte administrateur (le même que dans les règles Firestore)
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const show = v => $$("[data-view]").forEach(e => e.hidden = e.dataset.view !== v);
@@ -89,13 +90,26 @@ const fmtEur = c => (typeof c === "number" ? (c / 100).toLocaleString("fr-FR", {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
 
-let user = null, sub = { plan: "free" }, period = "mois";
+let user = null, sub = { plan: "free" }, period = "mois", admin = false;
 const payLink = (plan, p) => { const u = PAY[plan] && PAY[plan][p]; return u ? u + (u.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(user.uid) : ""; };
 const btn = (label, url, cls = "btn-line") => url
   ? `<a class="btn ${cls}" href="${esc(url)}" rel="noopener">${label}</a>`
   : `<span class="btn ${cls}" aria-disabled="true" title="Les paiements ouvrent bientôt">${label} · bientôt</span>`;
 
 function renderPlan() {
+  $("[data-plan-admin]").hidden = !admin;
+  if (admin) {
+    /* Compte administrateur : Ultra inclus, sans abonnement ni paiement */
+    $("[data-plan-name]").textContent = "Ultra";
+    $("[data-plan-status]").textContent = "Ultra";
+    $("[data-plan-status]").dataset.st = "actif";
+    $("#plan-now").dataset.plan = "ultra";
+    $("[data-plan-desc]").textContent = PLAN.ultra.desc;
+    $("[data-plan-facts]").hidden = true;
+    $("[data-plan-actions]").innerHTML = "";
+    $("[data-plan-note]").textContent = "Compte administrateur : tu as accès à tout, sans abonnement et sans paiement.";
+    return;
+  }
   const p = PLAN[sub.plan] ? sub.plan : "free", paid = p !== "free", st = sub.statut || (paid ? "actif" : "");
   $("[data-plan-name]").textContent = PLAN[p].name;
   $("[data-plan-status]").textContent = paid ? (STATUS[st] || st) : "Gratuit";
@@ -126,12 +140,13 @@ function renderPlan() {
 }
 
 function renderMini() {
-  const v = PRICES[period], cur = PLAN[sub.plan] ? sub.plan : "free";
+  const v = PRICES[period], cur = admin ? "ultra" : PLAN[sub.plan] ? sub.plan : "free";
   $$("[data-period]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.period === period)));
   $("[data-bill-note]").textContent = v.note;
   const card = (k, price, per) => {
     let action;
     if (k === cur) action = `<span class="btn btn-line" aria-disabled="true">Ton plan actuel</span>`;
+    else if (admin) action = `<span class="btn btn-line" aria-disabled="true">Inclus pour l’admin</span>`;
     else if (k === "free") action = btn("Revenir à Free", PORTAL);
     else if (RANK[k] > RANK[cur]) action = btn("Passer à " + PLAN[k].name, cur === "free" ? payLink(k, period) : (PORTAL || payLink(k, period)), "btn-main");
     else action = btn("Passer à " + PLAN[k].name, PORTAL);
@@ -157,6 +172,7 @@ async function loadInvoices() {
 async function loadAccount(u) {
   user = u;
   $$("[data-name]").forEach(e => e.textContent = u.email.split("@")[0]);
+  admin = u.email === ADMIN + "@" + DOMAIN;
   sub = { plan: "free" };
   try {
     const s = await getDoc(doc(db, "abonnements", u.uid));
