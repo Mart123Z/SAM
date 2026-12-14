@@ -1,15 +1,15 @@
 rules_version = '2';
 // =====================================================================
 //  RÈGLES FIRESTORE DU PROJET « admifreeble »
-//  Un seul jeu de règles pour les 4 sites qui partagent ce projet (mêmes comptes) :
+//  Un seul jeu de règles pour les 5 sites qui partagent ce projet (mêmes comptes) :
 //  Admifreeble, Scrollib, SAiM (SAM), Moyennes IESEG (Mieseg) et le site SAM (page « Mon compte »).
 //  À coller EN ENTIER dans Firebase > projet admifreeble > Firestore Database > Règles > Publier.
 //  Tout ce qui n'est pas autorisé ci-dessous est refusé.
 //
-//  Ce fichier est IDENTIQUE dans les 4 dépôts GitHub :
+//  Ce fichier est IDENTIQUE dans les 5 dépôts GitHub :
 //    admifreeble/regles-firestore.txt · Scrollib/regles-firestore.txt
 //    SAiM/regles-firestore.txt        · moyennes-ieseg/firestore.rules · SAM/regles-firestore.txt
-//  Si tu le modifies, recopie-le dans les 4 : sinon, coller une ancienne version
+//  Si tu le modifies, recopie-le dans les 5 : sinon, coller une ancienne version
 //  dans Firebase effacerait les règles d'un autre site.
 // =====================================================================
 service cloud.firestore {
