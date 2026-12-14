@@ -1,0 +1,229 @@
+<!-- title: SAM · Réviser, suivre tes notes et poser tes questions -->
+<!-- description: Admifreeble, Scrollib, Mieseg et SAiM : quatre applications et un seul compte pour réviser tes cours, suivre tes moyennes et poser tes questions à SAM. -->
+<!-- nav: accueil -->
+<!-- bodyclass: page-home -->
+<div class="home" id="home">
+  <div class="trail" aria-hidden="true"></div>
+
+  <section class="hero" data-trail="saim">
+    <div class="wrap">
+      <button class="hero-sam" id="hero-sam" type="button" aria-label="SAM, la mascotte. Touche-le pour le réveiller."></button>
+      <div class="hero-hint">Touche SAM</div>
+      <h1>Réviser, <span class="grad-text">mieux et plus vite.</span></h1>
+      <p class="lead">Admifreeble, Scrollib, Mieseg et SAiM réunissent tes cours, tes révisions, tes notes et SAM, ton assistant de révision. Un seul compte pour les quatre.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#applis">Découvrir les applis</a>
+        <a class="btn btn-line" href="abonnements.html">Voir les abonnements</a>
+      </div>
+      <nav class="hero-apps" aria-label="Ouvrir une application">
+        <a href="{{url:scr}}">{{ico:scr}}Scrollib</a>
+        <a href="{{url:adm}}">{{ico:adm}}Admifreeble</a>
+        <a href="{{url:mie}}">{{ico:mie}}Mieseg</a>
+        <a href="{{url:saim}}">{{ico:saim}}SAiM</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="intro" id="applis" data-trail="saim">
+    <div class="wrap reveal">
+      <div>
+        <div class="label">Un seul trait</div>
+        <h2 style="margin-top:12px">Chaque logo est une flèche <span class="grad-text">qui monte.</span></h2>
+      </div>
+      <p>Chaque logo est dessiné d’un seul trait qui finit en flèche vers le haut. On swipe, la moyenne monte, on progresse. La flèche que tu vois avancer en descendant cette page, c’est le même trait.</p>
+    </div>
+  </section>
+
+  <section class="app" id="scrollib" data-trail="scr" style="--c:var(--scr);--t:var(--scr-t)">
+    <div class="wrap">
+      <div class="app-text reveal">
+        <div class="app-name">{{ico:scr}}<div><h2>Scrollib</h2><div class="label">Réviser en scrollant</div></div></div>
+        <p>Tes cours deviennent un fil de cartes. Tu les fais défiler comme sur un réseau social, sauf qu’à la fin, tu as révisé.</p>
+        <ul class="feats">
+          <li>{{check}}<span>Cours et synthèses de tous les chapitres, carte après carte</span></li>
+          <li>{{check}}<span>Fiches, flashcards et QCM pour vérifier ce que tu as retenu</span></li>
+          <li>{{check}}<span>Examens blancs corrigés et révision sans limite avec Pro</span></li>
+          <li>{{check}}<span>Ton historique te suit sur tous tes appareils</span></li>
+        </ul>
+        <a class="btn btn-app" href="{{url:scr}}">Ouvrir Scrollib {{arrow}}</a>
+      </div>
+      <div class="app-visual reveal">
+        {{mark:scr|bigmark}}
+        <div class="stack" aria-hidden="true">
+          <div class="card"></div><div class="card"></div>
+          <div class="card">
+            <div><div class="label">Macroéconomie · Ch. 3</div><h3>Le multiplicateur keynésien</h3><p>Une hausse de la dépense publique augmente le revenu de plus que son propre montant.</p></div>
+            <div class="swipe"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>SWIPE POUR LA SUITE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app flip" id="admifreeble" data-trail="adm" style="--c:var(--adm);--t:var(--adm-t)">
+    <div class="wrap">
+      <div class="app-text reveal">
+        <div class="app-name">{{ico:adm}}<div><h2>Admifreeble</h2><div class="label">Les cours et les révisions</div></div></div>
+        <p>Toutes les synthèses, chapitre par chapitre, avec ce qu’il faut pour s’entraîner : fiches, flashcards, QCM et examens blancs corrigés.</p>
+        <ul class="feats">
+          <li>{{check}}<span>Synthèses claires de chaque chapitre, avec formules et schémas</span></li>
+          <li>{{check}}<span>Fiches, flashcards et QCM, examens blancs corrigés</span></li>
+          <li>{{check}}<span>Stylet et notes directement sur les synthèses</span></li>
+          <li>{{check}}<span>Un whiteboard par chapitre avec Ultra</span></li>
+        </ul>
+        <a class="btn btn-app" href="{{url:adm}}">Ouvrir Admifreeble {{arrow}}</a>
+      </div>
+      <div class="app-visual reveal">
+        {{mark:adm|bigmark}}
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top">{{mark:adm}}Admifreeble</div>
+          <div class="label">Mathématiques</div>
+          <div class="mock-row"><b>Ch. 1 · Fonctions</b><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="mock-row"><b>Ch. 2 · Dérivées</b><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="mock-row"><b>Ch. 3 · Intégrales</b><div class="bar"><i style="width:45%"></i></div></div>
+          <div class="mock-row"><b>Ch. 4 · Matrices</b><div class="bar"><i style="width:10%"></i></div></div>
+          <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap"><span class="chip">Synthèse</span><span class="chip">Flashcards</span><span class="chip">QCM</span><span class="chip">Examen blanc</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="mieseg" data-trail="mie" style="--c:var(--mie);--t:var(--mie-t)">
+    <div class="wrap">
+      <div class="app-text reveal">
+        <div class="app-name">{{ico:mie}}<div><h2>Mieseg</h2><div class="label">Tes notes et tes moyennes</div></div></div>
+        <p>Rentre tes notes, Mieseg calcule tes moyennes avec les bons coefficients et te montre où tu en es, matière par matière.</p>
+        <ul class="feats">
+          <li>{{check}}<span>Moyennes par matière, par semestre et moyenne générale</span></li>
+          <li>{{check}}<span>Graphiques de progression et export PDF</span></li>
+          <li>{{check}}<span>Simulateur : quelle note viser pour atteindre ton objectif</span></li>
+          <li>{{check}}<span>Comptes parents avec Ultra</span></li>
+        </ul>
+        <a class="btn btn-app" href="{{url:mie}}">Ouvrir Mieseg {{arrow}}</a>
+      </div>
+      <div class="app-visual reveal">
+        {{mark:mie|bigmark}}
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top">{{mark:mie}}Mieseg</div>
+          <div class="label">Moyenne générale · Semestre 1</div>
+          <div class="avg"><strong>14,62</strong><span>+0,8 depuis le mois dernier</span></div>
+          <div class="bars"><i style="height:48%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:82%"></i></div>
+          <div class="mock-row"><b>Objectif 15</b><small>VISE 15,5 EN MICRO</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app flip" id="saim" data-trail="saim" style="--c:var(--scr);--t:var(--soft)">
+    <div class="wrap">
+      <div class="app-text reveal">
+        <div class="app-name">{{ico:saim}}<div><h2 class="grad-text">SAiM</h2><div class="label">SAM, ton assistant de révision</div></div></div>
+        <p>Pose ta question à SAM : il répond à partir des cours d’Admifreeble et te dit toujours d’où vient sa réponse, avec la matière, le chapitre et le lien.</p>
+        <ul class="feats">
+          <li>{{check}}<span>Réponses tirées des synthèses et des fiches, sources citées</span></li>
+          <li>{{check}}<span>Pour un exercice, tu choisis : la réponse, le détail du calcul ou la méthode</span></li>
+          <li>{{check}}<span>QCM créés pour toi, schémas, formules et cartes</span></li>
+          <li>{{check}}<span>Conversation à la voix : touche SAM et parle</span></li>
+        </ul>
+        <a class="btn btn-main" href="{{url:saim}}">Ouvrir SAiM {{arrow}}</a>
+      </div>
+      <div class="app-visual reveal">
+        {{mark:saim|bigmark}}
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top">{{mark:saim}}SAiM</div>
+          <div class="bubble me">C’est quoi l’élasticité-prix de la demande ?</div>
+          <div class="who"><span class="mini-sam"></span>SAM</div>
+          <div class="bubble sam">C’est la variation en % de la quantité demandée quand le prix varie de 1 %.
+            <div class="formula">ε = (ΔQ/Q) ÷ (ΔP/P)</div>
+            <div class="src">↗ Microéconomie · Ch. 2 · Admifreeble</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mascot" id="sam" data-trail="saim">
+    <div class="wrap">
+      <div class="stage reveal"><button type="button" id="stage-sam" aria-label="Fais réagir SAM"></button></div>
+      <div class="reveal">
+        <div class="label">La mascotte</div>
+        <h2 style="margin-top:12px">Voici <span class="grad-text">SAM.</span></h2>
+        <p>Deux yeux, des lunettes et un visage qui finit en flèche, le tout d’un seul trait. SAM écoute quand tu parles, s’anime quand il te répond et écrit quand il réfléchit.</p>
+        <div class="states" role="group" aria-label="Voir SAM">
+          <button type="button" data-state="idle" aria-pressed="true">Au repos</button>
+          <button type="button" data-state="listen" aria-pressed="false">Il écoute</button>
+          <button type="button" data-state="speak" aria-pressed="false">Il parle</button>
+          <button type="button" data-state="write" aria-pressed="false">Il écrit</button>
+        </div>
+        <div class="everywhere">
+          <div class="postit"><span class="mini-sam"></span></div>
+          <div><b>SAM est partout</b><span>Une petite bulle SAM t’accompagne dans chaque application : une question sur ce que tu lis, tu la poses sans changer d’appli.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="one" data-trail="saim">
+    <div class="wrap">
+      <div class="one-card reveal">
+        <div>
+          <div class="label">Un seul compte</div>
+          <h2 style="margin-top:12px">Tu te connectes une fois. <span class="grad-text">Tout suit.</span></h2>
+          <p>Le même identifiant ouvre les quatre applications, sur ton téléphone comme sur ton ordinateur. Ta progression, tes notes et tes conversations avec SAM restent synchronisées.</p>
+        </div>
+        <div class="orbit">{{ico:scr}}{{ico:adm}}{{ico:mie}}{{ico:saim}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans-sec" data-trail="saim">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="label">Abonnements</div>
+        <h2>Un abonnement. <span class="grad-text">Quatre applications.</span></h2>
+        <p>Commence gratuitement. Passe à Pro pour SAM et la révision sans limite, à Ultra pour tout connecter.</p>
+      </div>
+      <div class="controls reveal" data-plans>
+        <div class="toggle" role="group" aria-label="Période de facturation">
+          <button type="button" data-period="mois">Mensuel</button>
+          <button type="button" data-period="semestre">Semestre</button>
+          <button type="button" data-period="an">Annuel <span class="save">jusqu’à −30 %</span></button>
+        </div>
+        <div class="bill-note" data-note></div>
+      </div>
+      <div class="plans reveal" data-plan-cards></div>
+      <p class="soon"><a href="abonnements.html">Comparer tout ce que chaque plan débloque, application par application</a></p>
+    </div>
+  </section>
+
+  <section class="final" data-trail="saim">
+    <div class="wrap reveal">
+      <h2>Prêt à faire monter <span class="grad-text">ta moyenne ?</span></h2>
+      <div class="cta">
+        <a class="btn btn-main" href="{{url:adm}}">Commencer gratuitement</a>
+        <a class="btn btn-line" href="questions.html">Une question ?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="video" id="video" data-trail="saim" data-trail-end>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="label">En vidéo</div>
+        <h2>SAM en action</h2>
+      </div>
+      <!-- ZONE VIDÉO
+           Pour mettre la vidéo publicitaire : déposer le fichier dans le dossier video/ (par ex. video/sam.mp4)
+           puis remplacer le bloc .video-empty ci-dessous par :
+           <video src="video/sam.mp4" poster="video/sam.jpg" controls playsinline preload="none"></video>
+           (ou un <iframe> YouTube / Vimeo). -->
+      <div class="video-frame reveal" id="video-frame">
+        <div class="video-empty">
+          <div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></div>
+          <b>La vidéo arrive bientôt</b>
+          <span>Elle montrera SAM et les quatre applications en action.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

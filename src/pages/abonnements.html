@@ -1,0 +1,81 @@
+<!-- title: Abonnements · SAM -->
+<!-- description: Free, Pro ou Ultra : un seul abonnement pour Admifreeble, Scrollib, Mieseg et SAiM. Mensuel, au semestre ou à l’année. -->
+<!-- nav: abonnements -->
+<!-- bodyclass: page-plans -->
+<section class="plans-sec" style="padding-top:64px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Abonnements</div>
+      <h1 style="font-size:clamp(42px,6.4vw,80px);margin-top:12px">Un abonnement. <span class="grad-text">Quatre applications.</span></h1>
+      <p>Admifreeble, Mieseg, Scrollib et SAiM partagent le même compte. Choisis ton plan une fois, il s’applique partout.</p>
+    </div>
+    <div class="controls" data-plans>
+      <div class="offer"><b>Offre de lancement</b>1 mois d’Ultra offert aux premiers inscrits · 1 mois offert pour chaque ami parrainé</div>
+      <div class="toggle" role="group" aria-label="Période de facturation">
+        <button type="button" data-period="mois">Mensuel</button>
+        <button type="button" data-period="semestre">Semestre</button>
+        <button type="button" data-period="an">Annuel <span class="save">jusqu’à −30 %</span></button>
+      </div>
+      <div class="bill-note" data-note></div>
+    </div>
+    <div class="plans" data-plan-cards></div>
+    <p class="soon">Prix TTC. Les abonnements payants ouvrent bientôt : en attendant, tout ce qui est dans Free est déjà disponible. <a href="cgv.html">Conditions de vente</a></p>
+
+    <div class="compare">
+      <div class="sec-head">
+        <div class="label">Comparer les plans</div>
+        <h2>Ce que chaque plan débloque</h2>
+        <p>Application par application, ce que tu obtiens avec Free, Pro et Ultra.</p>
+      </div>
+      <table class="cmp">
+        <caption class="sr">Fonctionnalités incluses dans chaque plan</caption>
+        <thead><tr><th scope="col">Fonctionnalité</th><th scope="col">Free<small>0 €</small></th><th scope="col">Pro<small data-price="pro">9,99 €</small></th><th scope="col">Ultra<small data-price="ultra">24,99 €</small></th></tr></thead>
+        <tbody>
+<tr class="grp" style="--c:var(--adm)"><th colspan="4" scope="rowgroup"><div class="app-name">{{ico:adm}}<div><h3>Admifreeble</h3><small>Les cours et les révisions</small></div></div></th></tr>
+<tr><th scope="row">Synthèses de tous les chapitres</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Fiches, flashcards et QCM</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Examens blancs corrigés</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Historique complet sur ton compte</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Annotation au stylet sur les synthèses</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Annotation au stylet sur les flashcards, fiches et exercices</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Notes sur les synthèses</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Whiteboard pour chaque chapitre</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+<tr class="grp" style="--c:var(--mie)"><th colspan="4" scope="rowgroup"><div class="app-name">{{ico:mie}}<div><h3>Mieseg</h3><small>Tes notes et tes moyennes</small></div></div></th></tr>
+<tr><th scope="row">Calcul des moyennes et graphiques</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Export PDF</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Simulateur d’objectif de notes</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Création de comptes parents</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+<tr class="grp" style="--c:var(--scr)"><th colspan="4" scope="rowgroup"><div class="app-name">{{ico:scr}}<div><h3>Scrollib</h3><small>Réviser en scrollant</small></div></div></th></tr>
+<tr><th scope="row">Cours et synthèses de tous les chapitres</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Fiches, flashcards et QCM</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Examens blancs corrigés</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Révision sans limite, carte après carte</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Historique complet sur ton compte</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr class="grp" style="--c:var(--scr)"><th colspan="4" scope="rowgroup"><div class="app-name">{{ico:saim}}<div><h3 class="grad-text">SAiM</h3><small>SAM, ton assistant de révision · inclus dès Pro</small></div></div></th></tr>
+<tr><th scope="row">IA basée sur l’ensemble des synthèses et fiches</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Création de fiches, flashcards et QCM</th><td>{{no}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Accès aux exercices et examens pour poser plus de questions</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Utilisation de SAM avec tes propres clés d’API</th><td>{{no}}</td><td>5 clés</td><td>Illimitées</td></tr>
+<tr><th scope="row">Mode conversation à la voix</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Conversations sauvegardées sur ton compte</th><td>{{no}}</td><td>3</td><td>10</td></tr>
+<tr class="grp" style="--c:var(--ink)"><th colspan="4" scope="rowgroup"><div class="app-name"><span class="ico" style="width:40px;height:40px;display:grid;place-items:center;background:var(--soft);box-shadow:none"><span class="mini-sam" style="width:30px;height:30px"></span></span><div><h3>Partout</h3><small>Dans les quatre applications</small></div></div></th></tr>
+<tr><th scope="row">Un seul compte, synchronisé sur tous tes appareils</th><td>{{yes}}</td><td>{{yes}}</td><td>{{yes}}</td></tr>
+<tr><th scope="row">SAM connecté aux applications</th><td>{{no}}</td><td>Synthèses, cours, exercices et examens d’Admifreeble + notes de Mieseg</td><td>{{yes}}</td></tr>
+<tr><th scope="row">Accès en avant-première aux bêtas</th><td>{{no}}</td><td>{{no}}</td><td>{{yes}}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="one" style="padding-bottom:0">
+      <div class="one-card">
+        <div>
+          <div class="label">Des questions ?</div>
+          <h2 style="margin-top:12px">Paiement, résiliation, <span class="grad-text">partage de compte…</span></h2>
+          <p>Toutes les réponses sur les abonnements sont dans la page Questions.</p>
+          <div style="margin-top:24px"><a class="btn btn-main" href="questions.html#abonnements">Lire les questions</a></div>
+        </div>
+        <div class="faq-side" style="position:static;box-shadow:none;background:none"><button type="button" data-sam aria-label="SAM"></button></div>
+      </div>
+    </div>
+  </div>
+</section>

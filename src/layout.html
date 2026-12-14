@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" href="img/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/spectral-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=1">
+<script>document.documentElement.classList.remove("no-js")</script>
+</head>
+<body class="{{bodyclass}}">
+{{sprite}}
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="head" id="haut">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="SAM, accueil">{{brand}}<span>SAM</span></a>
+    <nav class="nav" id="nav" aria-label="Pages du site">
+      <a href="index.html"{{cur:accueil}}>Accueil</a>
+      <a href="abonnements.html"{{cur:abonnements}}>Abonnements</a>
+      <a href="questions.html"{{cur:questions}}>Questions</a>
+    </nav>
+    <div class="apps" role="group" aria-label="Ouvrir une application">
+      <span class="label">Les applis</span>
+      <a class="app-link" href="{{url:scr}}" title="Ouvrir Scrollib">{{ico:scr}}<span>Scrollib</span></a>
+      <a class="app-link" href="{{url:adm}}" title="Ouvrir Admifreeble">{{ico:adm}}<span>Admifreeble</span></a>
+      <a class="app-link" href="{{url:mie}}" title="Ouvrir Mieseg">{{ico:mie}}<span>Mieseg</span></a>
+      <a class="app-link" href="{{url:saim}}" title="Ouvrir SAiM">{{ico:saim}}<span>SAiM</span></a>
+    </div>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="contenu">
+{{content}}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="index.html">{{brand}}<span>SAM</span></a>
+        <p>Quatre applications, un seul compte, pour réviser, suivre tes notes et poser tes questions à SAM.</p>
+      </div>
+      <div>
+        <h4>Les applis</h4>
+        <ul>
+          <li><a class="app-link" href="{{url:scr}}">{{ico:scr}}Scrollib</a></li>
+          <li><a class="app-link" href="{{url:adm}}">{{ico:adm}}Admifreeble</a></li>
+          <li><a class="app-link" href="{{url:mie}}">{{ico:mie}}Mieseg</a></li>
+          <li><a class="app-link" href="{{url:saim}}">{{ico:saim}}SAiM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="abonnements.html">Abonnements</a></li>
+          <li><a href="questions.html">Questions</a></li>
+          <li><a href="index.html#video">La vidéo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations légales</h4>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Confidentialité et RGPD</a></li>
+          <li><a href="cookies.html">Cookies et stockage</a></li>
+          <li><a href="cgu.html">Conditions d’utilisation</a></li>
+          <li><a href="cgv.html">Conditions de vente</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> SAM · Admifreeble, Scrollib, Mieseg et SAiM</span>
+      <span>Site indépendant, sans lien officiel avec l’IÉSEG.</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="js/site.js?v=1"></script>
+</body>
+</html>
