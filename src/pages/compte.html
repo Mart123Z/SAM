@@ -11,38 +11,8 @@
       <p class="acct-wait">Un instant…</p>
     </div>
 
-    <!-- Connexion / création de compte -->
-    <div class="acct-state" data-view="gate" hidden>
-      <div class="gate-card">
-        <button type="button" class="acct-sam" data-sam-acct aria-label="SAM"></button>
-        <h1>Mon compte</h1>
-        <p class="gate-sub">Le même compte pour Admifreeble, Scrollib, Mieseg et SAiM.</p>
-        <div class="tabs tabs3" role="tablist">
-          <button type="button" role="tab" data-mode="login" aria-selected="true">Se connecter</button>
-          <button type="button" role="tab" data-mode="signup" aria-selected="false">Compte élève</button>
-          <button type="button" role="tab" data-mode="parent" aria-selected="false">Compte parent</button>
-        </div>
-        <p class="hint mode-hint" id="f-mode-hint" hidden></p>
-        <form id="acct-form" novalidate>
-          <div id="f-pname-row" hidden>
-            <label for="f-pname">Ton prénom ou « Maman », « Papa »…</label>
-            <input id="f-pname" maxlength="80" autocomplete="given-name">
-          </div>
-          <label for="f-user" id="f-user-label">Nom d’utilisateur ou e-mail (parent)</label>
-          <input id="f-user" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-          <label for="f-pass">Mot de passe <button type="button" class="eye" id="f-eye">Afficher</button></label>
-          <input id="f-pass" name="pass" type="password" autocomplete="current-password" required>
-          <div id="f-confirm-row" hidden>
-            <label for="f-confirm">Confirme le mot de passe</label>
-            <input id="f-confirm" type="password" autocomplete="new-password">
-          </div>
-          <p class="hint" id="f-hint" hidden>3 à 24 caractères : lettres sans accent, chiffres, point, tiret ou _. Pas d’adresse e-mail : ton nom d’utilisateur suffit.</p>
-          <button class="btn btn-main" type="submit" id="f-submit">Se connecter</button>
-          <p class="form-msg" id="f-msg" role="alert"></p>
-        </form>
-        <p class="gate-foot">Mot de passe oublié ? Élève : écris-nous depuis le bouton d’aide d’Admifreeble. Parent : <button type="button" class="linkbtn" id="f-reset">reçois un lien par e-mail</button>.</p>
-      </div>
-    </div>
+    <!-- Connexion / création de compte : écran commun aux 5 sites (js/connexion.js) -->
+    <div class="acct-state" data-view="gate" hidden><div id="gate"></div></div>
 
     <!-- Espace connecté -->
     <div class="acct-state" data-view="home" hidden>
@@ -170,4 +140,4 @@
   </div>
 </section>
 <script src="js/firebase-config.js"></script>
-<script type="module" src="js/compte.js?v=5"></script>
+<script type="module" src="js/compte.js?v=6"></script>

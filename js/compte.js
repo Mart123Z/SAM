@@ -13,6 +13,7 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp, collecti
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { samSVG, samState } from "./sam.js?v=1";
 import { PRICES, PAY, PORTAL } from "./offres.js?v=1";
+import { createGate, isStudentEmail } from "./connexion.js?v=1";
 
 const DOMAIN = "fiches-ieseg.example.com";   // même règle qu'Admifreeble : identifiant + adresse fictive
 const ADMIN = "mat";                         // compte administrateur (le même que dans les règles Firestore)
@@ -39,72 +40,22 @@ const errText = e => ERR[e.code] || "Une erreur est survenue. Réessaie dans un 
 const app = initializeApp(window.FIREBASE_CONFIG);
 const auth = getAuth(app), db = getFirestore(app);
 
-/* ---------- Connexion / création ---------- */
-const isAdmiMail = m => String(m || "").toLowerCase().endsWith("@" + DOMAIN);
-const loginEmail = v => { v = String(v || "").trim(); return v.includes("@") ? v : v.toLowerCase() + "@" + DOMAIN; };
-let mode = "login";
-const form = $("#acct-form"), msg = $("#f-msg"), submit = $("#f-submit");
-const MODE_HINT = {
-  signup: "Pour les étudiants : le même compte servira pour Admifreeble, Scrollib, Mieseg et SAiM.",
-  parent: "Pour les parents : avec ton e-mail, tu pourras suivre le compte de tes enfants, voir leurs notes et les abonner."
-};
-function setMode(m) {
-  mode = m;
-  $$("[data-mode]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-  $("#f-confirm-row").hidden = m === "login";
-  $("#f-hint").hidden = m !== "signup";
-  $("#f-pname-row").hidden = m !== "parent";
-  $("#f-mode-hint").hidden = m === "login"; $("#f-mode-hint").textContent = MODE_HINT[m] || "";
-  $("#f-user-label").textContent = m === "login" ? "Nom d’utilisateur ou e-mail (parent)" : m === "parent" ? "Ton adresse e-mail" : "Nom d’utilisateur";
-  $("#f-user").type = m === "parent" ? "email" : "text";
-  $("#f-user").autocomplete = m === "parent" ? "email" : "username";
-  $("#f-pass").autocomplete = m === "login" ? "current-password" : "new-password";
-  submit.textContent = m === "signup" ? "Créer mon compte" : m === "parent" ? "Créer mon compte parent" : "Se connecter";
-  msg.textContent = "";
-}
-$$("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-if (location.hash === "#creer") setMode("signup");
-if (location.hash === "#parent") setMode("parent");
-$("#f-eye").addEventListener("click", () => {
-  const on = $("#f-pass").type === "password";
-  ["#f-pass", "#f-confirm"].forEach(s => $(s).type = on ? "text" : "password");
-  $("#f-eye").textContent = on ? "Masquer" : "Afficher";
-});
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const id = $("#f-user").value.trim(), pass = $("#f-pass").value;
-  if (mode === "signup") {
-    const name = id.toLowerCase();
-    if (!/^[a-z0-9._-]{3,24}$/.test(name)) { msg.textContent = "Nom d’utilisateur : 3 à 24 caractères, lettres sans accent, chiffres, point, tiret ou _."; return; }
-    if (pass.length < 6) { msg.textContent = "Mot de passe trop court : 6 caractères minimum."; return; }
-    if (pass !== $("#f-confirm").value) { msg.textContent = "Les deux mots de passe ne sont pas identiques."; return; }
-  } else if (mode === "parent") {
-    if (!$("#f-pname").value.trim()) { msg.textContent = "Indique ton prénom (ou « Maman », « Papa »…)."; return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id) || isAdmiMail(id)) { msg.textContent = "Entre une adresse e-mail valide."; return; }
-    if (pass.length < 8) { msg.textContent = "Mot de passe trop court : 8 caractères minimum."; return; }
-    if (pass !== $("#f-confirm").value) { msg.textContent = "Les deux mots de passe ne sont pas identiques."; return; }
-  } else if (!id) { msg.textContent = "Indique ton nom d’utilisateur ou ton e-mail."; return; }
-  submit.disabled = true; msg.textContent = mode === "login" ? "Connexion…" : "Création du compte…";
-  try {
-    if (mode === "signup") {
-      const name = id.toLowerCase();
-      const cred = await createUserWithEmailAndPassword(auth, name + "@" + DOMAIN, pass);
-      /* Même document de départ que celui créé par Admifreeble */
-      await setDoc(doc(db, "users", cred.user.uid), { name, created: serverTimestamp(), data: {} }, { merge: true }).catch(() => {});
-    } else if (mode === "parent") {
-      pendingParentName = $("#f-pname").value.trim().slice(0, 80);
-      const cred = await createUserWithEmailAndPassword(auth, id, pass);
-      await updateProfile(cred.user, { displayName: pendingParentName }).catch(() => {});
-    } else await signInWithEmailAndPassword(auth, loginEmail(id), pass);
-    msg.textContent = "";
-  } catch (err) { msg.textContent = errText(err); }
-  finally { submit.disabled = false; }
-});
-$("#f-reset").addEventListener("click", async () => {
-  const m = $("#f-user").value.trim();
-  if (!m.includes("@") || isAdmiMail(m)) { msg.textContent = "Écris d’abord ton adresse e-mail de parent dans le champ ci-dessus."; return; }
-  try { await sendPasswordResetEmail(auth, m); msg.textContent = "E-mail envoyé : pense à regarder dans les spams."; }
-  catch (err) { msg.textContent = errText(err); }
+/* ---------- Connexion / création : écran commun aux 5 sites (connexion.js) ---------- */
+const isAdmiMail = isStudentEmail;
+const gateUI = createGate({
+  el: $("#gate"), inline: true,
+  app: { key: "sam", name: "Mon compte", sub: "Le même compte pour Admifreeble, Scrollib, Mieseg et SAiM." },
+  mountLogo: el => { el.innerHTML = samSVG(); el.addEventListener("click", () => samState(el, "wake")); },
+  api: {
+    signIn: (e, p) => signInWithEmailAndPassword(auth, e, p),
+    createUser: async (e, p) => (await createUserWithEmailAndPassword(auth, e, p)).user,
+    setName: (u, n) => updateProfile(u, { displayName: n }),
+    resetPassword: e => sendPasswordResetEmail(auth, e),
+    signOut: () => signOut(auth)
+  },
+  onParentName: n => { pendingParentName = n; },
+  /* Même document de départ que celui créé par Admifreeble */
+  onStudentCreated: (u, name) => setDoc(doc(db, "users", u.uid), { name, created: serverTimestamp(), data: {} }, { merge: true }).catch(() => {})
 });
 $$("[data-sign-out]").forEach(b => b.addEventListener("click", () => signOut(auth)));
 
@@ -217,7 +168,7 @@ async function loadAccount(u) {
 onAuthStateChanged(auth, u => {
   if (u && !isAdmiMail(u.email)) loadParent(u);
   else if (u) { loadAccount(u); loadMyParents(); }
-  else { user = null; setMode(mode); show("gate"); setTimeout(() => $("#f-user").focus({ preventScroll: true }), 60); }
+  else { user = null; show("gate"); gateUI.show("form", ""); }
 });
 
 /* ---------- Mot de passe ---------- */

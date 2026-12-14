@@ -26,3 +26,8 @@ puis on lance `python3 tools/build.py` à la racine et on publie les fichiers `.
 
 Ces documents ne sont écrits que par le serveur de paiement (voir `regles-firestore.txt`).
 Liens de paiement et espace client : `js/offres.js` (`PAY`, `PORTAL`).
+
+## Écran de connexion commun
+`js/connexion.js` est IDENTIQUE dans les 5 dépôts (admifreeble/connexion.js, Scrollib/connexion.js,
+SAiM/js/connexion.js, moyennes-ieseg/connexion.js, SAM/js/connexion.js), comme `regles-firestore.txt`.
+Si tu le modifies, recopie-le partout.
