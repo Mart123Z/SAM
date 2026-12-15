@@ -1,7 +1,7 @@
 /* SAM — site vitrine : menu, apparitions, mascotte, plans et flèche qui suit le scroll. */
 import { samSVG, samState } from "./sam.js?v=1";
 
-import { PRICES, PAY, FREE_URL } from "./offres.js?v=2";
+import { PRICES, PAY, FREE_URL, applyTarifs } from "./offres.js?v=3";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,13 +67,13 @@ function planCards(p) {
   </article>
   <article class="plan pro">
     <div><div class="label">SAM</div><h3>Pro</h3></div>
-    <div><div class="price">${v.pro}</div><div class="per">${v.proSub}</div></div>
+    <div><div class="price">${v.proWas ? `<s class="was">${v.proWas}</s> ` : ""}${v.pro}</div><div class="per">${v.proSub}</div></div>
     <ul>${["Tout ce qui est dans Free", "Stylet et notes sur les synthèses, simulateur de notes", "Examens blancs et révision sans limite dans Scrollib", "<b>SAM inclus</b> : à la voix, 5 clés d’API, 3 conversations sauvegardées"].map(li).join("")}</ul>
     ${btn("pro", "Choisir Pro", "btn-line")}
   </article>
   <article class="plan ultra">
     <div><div class="label">SAM <span class="tag">LE PLUS COMPLET</span></div><h3>Ultra</h3></div>
-    <div><div class="price">${v.ultra}</div><div class="per">${v.ultraSub}</div></div>
+    <div><div class="price">${v.ultraWas ? `<s class="was">${v.ultraWas}</s> ` : ""}${v.ultra}</div><div class="per">${v.ultraSub}</div></div>
     <ul>${["Tout ce qui est dans Pro", "<b>SAM connecté à tes cours, à tes notes et aux 4 applications</b>", "Stylet partout et whiteboard pour chaque chapitre", "<b>Agenda Outlook et rappels</b> : SAM planifie tes révisions dans ton calendrier", "Comptes parents dans Mieseg", "Clés d’API illimitées et bêtas en avant-première"].map(li).join("")}</ul>
     ${btn("ultra", "Choisir Ultra", "")}
   </article>`;
@@ -86,8 +86,16 @@ if (cards) {
     cards.innerHTML = planCards(p);
     $$("[data-price]").forEach(e => { const [plan, k] = e.dataset.price.split("."); e.textContent = PRICES[p][plan + (k || "")]; });
   };
-  $$("[data-period]").forEach(b => b.addEventListener("click", () => setPeriod(b.dataset.period)));
-  setPeriod("an");
+  let cur = "an";
+  $$("[data-period]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.period; setPeriod(cur); }));
+  setPeriod(cur);
+  /* Tarifs du panel admin : mode examen ou promo, avec bandeau */
+  applyTarifs().then(t => {
+    if (!t) return;
+    setPeriod(cur);
+    const txt = t.exam ? "Mode examen : prix réduits" + (t.examFin ? " jusqu’au " + new Date(t.examFin + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "") : t.promo ? t.promoTexte : "";
+    if (txt) $$("[data-plans]").forEach(c => { if (!c.querySelector(".promo-banner")) c.insertAdjacentHTML("afterbegin", '<div class="promo-banner"><b>' + (t.exam ? "Partiels" : "Promo") + "</b>" + txt.replace(/[<>&]/g, "") + "</div>"); });
+  });
 }
 
 /* ---------- Q&R : recherche ---------- */

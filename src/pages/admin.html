@@ -1,0 +1,82 @@
+<!-- title: Panel admin · SAM -->
+<!-- description: Panel d’administration de l’écosystème SAM : tarifs, mode examen, promos, comptes, abonnements offerts et rôles. -->
+<!-- nav: compte -->
+<!-- bodyclass: page-admin -->
+<section class="page adm">
+  <div class="wrap">
+    <div class="adm-state" data-av="loading"><p class="empty">Chargement…</p></div>
+    <div class="adm-state" data-av="denied" hidden>
+      <div class="panel"><div class="label">Panel admin</div><h2>Réservé à l’administrateur</h2>
+        <p class="plan-note">Connecte-toi avec le compte administrateur depuis <a href="compte.html">Mon compte</a>, puis reviens ici.</p></div>
+    </div>
+
+    <div class="adm-state" data-av="home" hidden>
+      <div class="acct-head">
+        <div><div class="label">Panel admin · réservé au compte mat</div><h1>Centre de pilotage</h1></div>
+        <div class="acct-head-btns"><a class="btn btn-line" href="https://mart123z.github.io/admifreeble/#admin" target="_blank" rel="noopener">Annonces, calendrier et tickets ↗</a><a class="btn btn-line" href="compte.html">Mon compte</a></div>
+      </div>
+
+      <nav class="adm-tabs" aria-label="Sections">
+        <a href="#vue">Vue d’ensemble</a><a href="#tarifs">Tarifs et promos</a><a href="#comptes">Comptes</a><a href="#offerts">Abonnements offerts</a><a href="#journal">Journal</a>
+      </nav>
+
+      <section class="panel" id="vue">
+        <div class="label">Vue d’ensemble</div>
+        <div class="adm-kpis" data-kpis><p class="empty">Chargement…</p></div>
+      </section>
+
+      <section class="panel" id="tarifs">
+        <div class="label">Tarifs et promos</div>
+        <h2>Ce qui est affiché sur le site</h2>
+        <p class="plan-note" style="margin-top:0">Les prix changent sur les pages Accueil, Abonnements et Mon compte dès que tu enregistres, sans republier le site. Attention : le montant réellement payé est celui des liens de paiement (Stripe…) : pense à les mettre au même prix.</p>
+        <form id="tarifs-form" novalidate>
+          <div class="adm-switch"><label class="sw"><input type="checkbox" name="examen"><span></span></label><div><b>Mode examen</b><small>Les prix « examen » remplacent les prix normaux (le prix normal s’affiche barré).</small></div>
+            <div class="adm-dates"><label>Du<input type="date" name="examDebut"></label><label>au<input type="date" name="examFin"></label></div></div>
+          <table class="adm-prices">
+            <thead><tr><th>Formule</th><th>Pro · normal</th><th>Ultra · normal</th><th>Pro · examen</th><th>Ultra · examen</th></tr></thead>
+            <tbody>
+              <tr><th>Mois</th><td><input name="n-mois-pro"></td><td><input name="n-mois-ultra"></td><td><input name="e-mois-pro"></td><td><input name="e-mois-ultra"></td></tr>
+              <tr><th>Semestre</th><td><input name="n-semestre-pro"></td><td><input name="n-semestre-ultra"></td><td><input name="e-semestre-pro"></td><td><input name="e-semestre-ultra"></td></tr>
+              <tr><th>Année</th><td><input name="n-an-pro"></td><td><input name="n-an-ultra"></td><td><input name="e-an-pro"></td><td><input name="e-an-ultra"></td></tr>
+            </tbody>
+          </table>
+          <div class="adm-switch"><label class="sw"><input type="checkbox" name="promoOn"><span></span></label><div><b>Promo ponctuelle</b><small>Un bandeau sur les pages Accueil et Abonnements, et la réduction sur les plans choisis.</small></div></div>
+          <div class="adm-promo">
+            <label>Texte du bandeau<input name="promoTexte" maxlength="140" placeholder="−20 % sur Ultra jusqu’à dimanche"></label>
+            <label>Réduction (%)<input name="promoPct" type="number" min="0" max="90" step="1"></label>
+            <label>Plans<select name="promoPlans"><option value="ultra">Ultra</option><option value="pro">Pro</option><option value="pro,ultra">Pro et Ultra</option></select></label>
+            <label>Fin<input name="promoFin" type="date"></label>
+          </div>
+          <div class="adm-bar"><button class="btn btn-main" type="submit">Enregistrer les tarifs</button><a class="btn btn-line" href="abonnements.html" target="_blank" rel="noopener">Voir la page Abonnements ↗</a><p class="form-msg" id="tarifs-msg" role="status"></p></div>
+          <p class="plan-note">Pour une réduction affichée en France, le prix barré doit être le prix le plus bas pratiqué dans les 30 jours d’avant.</p>
+        </form>
+      </section>
+
+      <section class="panel" id="comptes">
+        <div class="label">Comptes</div>
+        <h2>Chercher un compte</h2>
+        <form id="find-form" class="adm-find" novalidate>
+          <input id="find-in" placeholder="Identifiant ou adresse e-mail" autocapitalize="none" spellcheck="false">
+          <button class="btn btn-main" type="submit">Chercher</button>
+          <button class="btn btn-line" type="button" data-recent>Derniers inscrits</button>
+        </form>
+        <p class="form-msg" id="find-msg" role="status"></p>
+        <div data-found></div>
+      </section>
+
+      <section class="panel" id="offerts">
+        <div class="label">Abonnements offerts</div>
+        <h2>Pro et Ultra offerts</h2>
+        <div data-offers><p class="empty">Chargement…</p></div>
+      </section>
+
+      <section class="panel" id="journal">
+        <div class="label">Journal</div>
+        <h2>Ce qui a été changé ici</h2>
+        <ul class="adm-log" data-log><li class="empty">Chargement…</li></ul>
+      </section>
+    </div>
+  </div>
+</section>
+<script src="js/firebase-config.js"></script>
+<script type="module" src="js/admin.js?v=1"></script>

@@ -21,7 +21,7 @@
           <div class="label">Mon compte</div>
           <h1>Bonjour <span class="grad-text" data-name></span></h1>
         </div>
-        <button type="button" class="btn btn-line" data-sign-out>Se déconnecter</button>
+        <div class="acct-head-btns"><a class="btn btn-main" href="admin.html" data-admin-link hidden>Panel admin</a><button type="button" class="btn btn-line" data-sign-out>Se déconnecter</button></div>
       </div>
 
       <div class="acct-grid">
@@ -76,6 +76,17 @@
         <div data-invoices><p class="empty">Aucune facture pour l’instant.</p></div>
       </section>
 
+      <section class="panel" id="email">
+        <div class="label">Ton adresse e-mail</div>
+        <h2>Se connecter avec ton e-mail</h2>
+        <p class="plan-note" style="margin-top:0">Facultatif : avec ton adresse, tu pourras te connecter avec ton identifiant <b data-name></b> ou avec ton e-mail, dans les quatre applications.</p>
+        <form id="mail-form" class="pw-form" novalidate>
+          <div><label for="mail-in">Adresse e-mail</label><input id="mail-in" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom.nom@exemple.fr"></div>
+          <button class="btn btn-line" type="submit">Enregistrer</button>
+          <p class="form-msg" id="mail-msg" role="alert"></p>
+        </form>
+      </section>
+
       <section class="panel" id="securite">
         <div class="label">Sécurité</div>
         <h2>Changer de mot de passe</h2>
@@ -110,7 +121,8 @@
           <h2>Créer le compte de ton enfant</h2>
           <p class="plan-note">Il servira pour Admifreeble, Scrollib, Mieseg et SAiM, et sera relié à ton espace parent.</p>
           <form id="kid-form" class="kid-form" novalidate>
-            <div><label for="kid-user">Nom d’utilisateur de l’enfant</label><input id="kid-user" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label for="kid-user">Identifiant de l’enfant</label><input id="kid-user" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label for="kid-mail">Son adresse e-mail</label><input id="kid-mail" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="prenom.nom@exemple.fr"></div>
             <div><label for="kid-pass">Mot de passe à lui transmettre</label><div class="p-pass"><input id="kid-pass" autocomplete="off"><button type="button" class="btn btn-line" id="kid-gen">Générer</button></div></div>
             <button class="btn btn-main" type="submit">Créer son compte</button>
             <p class="form-msg" id="kid-msg" role="alert"></p>
@@ -140,4 +152,4 @@
   </div>
 </section>
 <script src="js/firebase-config.js"></script>
-<script type="module" src="js/compte.js?v=7"></script>
+<script type="module" src="js/compte.js?v=8"></script>

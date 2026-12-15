@@ -12,8 +12,8 @@ import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWith
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp, collection, getDocs, query, orderBy, limit }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { samSVG, samState } from "./sam.js?v=1";
-import { PRICES, PAY, PORTAL } from "./offres.js?v=2";
-import { createGate, isStudentEmail } from "./connexion.js?v=1";
+import { PRICES, PAY, PORTAL, applyTarifs } from "./offres.js?v=3";
+import { createGate, isStudentEmail, syncProfile, setEmail, getProfile } from "./connexion.js?v=2";
 
 const DOMAIN = "fiches-ieseg.example.com";   // même règle qu'Admifreeble : identifiant + adresse fictive
 const ADMIN = "mat";                         // compte administrateur (le même que dans les règles Firestore)
@@ -65,7 +65,7 @@ const PLAN = {
   ultra: { name: "Ultra", desc: "SAM connecté à tes cours, à tes notes et aux 4 applications, whiteboard, comptes parents." }
 };
 const STATUS = { actif: "Actif", essai: "Mois offert", resilie: "Résilié", impaye: "Paiement en attente", expire: "Terminé" };
-const PERIOD = { mois: "Mensuel", semestre: "Semestre", an: "Annuel" };
+const PERIOD = { mois: "Mensuel", semestre: "Semestre", an: "Annuel", offert: "Offert" };
 const RANK = { free: 0, pro: 1, ultra: 2 };
 const fmtDate = t => { const d = t && t.toDate ? t.toDate() : t ? new Date(t) : null; return d && !isNaN(d) ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "—"; };
 const fmtEur = c => (typeof c === "number" ? (c / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" }) : "—");
@@ -111,7 +111,7 @@ function renderPlan() {
   else {
     if (p === "pro") acts.push(btn("Passer à Ultra", PORTAL || payLink("ultra", period), "btn-main"));
     if (st === "actif" && sub.renouvellement) acts.push(btn("Résilier l’abonnement", PORTAL));
-    else if (st === "resilie" || st === "expire") acts.push(btn("Se réabonner", payLink(p, sub.periode || period), "btn-main"));
+    else if (st === "resilie" || st === "expire") acts.push(btn("Se réabonner", payLink(p, PRICES[sub.periode] ? sub.periode : period), "btn-main"));
     acts.push(btn("Moyen de paiement", PORTAL));
   }
   $("[data-plan-actions]").innerHTML = acts.join("");
@@ -135,7 +135,7 @@ function renderMini() {
     return `<div class="mini ${k}${k === cur ? " current" : ""}"><div class="mini-top"><b>${PLAN[k].name}</b>${k === cur ? '<span class="cur">Actuel</span>' : ""}</div>
       <div class="mini-price">${price}</div><div class="mini-per">${per}</div><p>${PLAN[k].desc}</p>${action}</div>`;
   };
-  $("[data-mini-plans]").innerHTML = card("free", "0 €", "pour toujours") + card("pro", v.pro, v.proSub) + card("ultra", v.ultra, v.ultraSub);
+  $("[data-mini-plans]").innerHTML = card("free", "0 €", "pour toujours") + card("pro", (v.proWas ? `<s class="was">${v.proWas}</s> ` : "") + v.pro, v.proSub) + card("ultra", (v.ultraWas ? `<s class="was">${v.ultraWas}</s> ` : "") + v.ultra, v.ultraSub);
 }
 $$("[data-period]").forEach(b => b.addEventListener("click", () => { period = b.dataset.period; renderMini(); renderPlan(); }));
 
@@ -158,12 +158,27 @@ async function loadAccount(u) {
   sub = { plan: "free" };
   try {
     const s = await getDoc(doc(db, "abonnements", u.uid));
-    if (s.exists()) { sub = Object.assign({ plan: "free" }, s.data()); if (sub.periode) period = sub.periode; }
+    if (s.exists()) { sub = Object.assign({ plan: "free" }, s.data()); if (sub.periode && PRICES[sub.periode]) period = sub.periode; }
+    /* Abonnement offert depuis le panel admin : passé sa date de fin, il est expiré */
+    const fin = sub.fin && (sub.fin.toDate ? sub.fin.toDate() : new Date(sub.fin));
+    if (fin && !isNaN(fin) && fin < new Date()) sub.statut = "expire";
   } catch (e) { /* règles pas encore publiées ou hors ligne : on affiche Free */ }
   renderPlan(); renderMini(); show("home");
   loadInvoices();
+  $$("[data-admin-link]").forEach(a => a.hidden = !admin);
+  /* Profil commun : identifiant + e-mail (créé s'il manque) */
+  syncProfile(u).then(() => getProfile(u)).then(p => { const i = $("#mail-in"); if (i && p && p.email && !i.value) i.value = p.email; }).catch(() => {});
 }
+$("#mail-form") && $("#mail-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("#mail-msg"), v = $("#mail-in").value.trim();
+  if (!user) return;
+  m.textContent = "Un instant…";
+  try { const ok = await setEmail(user, v); $("#mail-in").value = ok; m.textContent = "Enregistré : tu peux maintenant te connecter avec " + ok + "."; }
+  catch (err) { m.textContent = err && err.status === 403 ? "Refusé par Firebase : les règles ne sont pas à jour." : (err && err.message) || "Impossible d’enregistrer."; }
+});
 
+applyTarifs().then(t => { if (t && user && !$("[data-view=home]").hidden) renderMini(); });   /* prix du panel admin */
 onAuthStateChanged(auth, u => {
   if (u && !isAdmiMail(u.email)) loadParent(u);
   else if (u) { loadAccount(u); loadMyParents(); }
@@ -207,6 +222,7 @@ function genPassword() {
 let parent = null;
 
 async function loadParent(u) {
+  syncProfile(u);                                 /* profil commun (identifiant, e-mail) */
   user = u;
   show("parent");
   let p = null;
@@ -299,6 +315,9 @@ $("#kid-form").addEventListener("submit", async e => {
     await setPersistence(sAuth, inMemoryPersistence);
     const cred = await createUserWithEmailAndPassword(sAuth, name + "@" + DOMAIN, pw);
     const kid = cred.user.uid;
+    const kidMail = ($("#kid-mail") && $("#kid-mail").value.trim()) || "";
+    await syncProfile(cred.user, { username: name, email: "" });
+    if (kidMail) { try { await setEmail(cred.user, kidMail); } catch (x) { m.textContent = x.message || ""; } }
     await setDoc(doc(sDb, "users", kid), { name, created: serverTimestamp(), data: {} });
     await setDoc(doc(sDb, "mieseg", kid, "viewers", user.uid), { name: parent.name, email: parent.email, createdAt: iso() });
     await setDoc(doc(sDb, "parents", user.uid, "enfants", kid), { name, createdAt: iso() });
