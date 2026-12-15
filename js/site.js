@@ -74,7 +74,7 @@ function planCards(p) {
   <article class="plan ultra">
     <div><div class="label">SAM <span class="tag">LE PLUS COMPLET</span></div><h3>Ultra</h3></div>
     <div><div class="price">${v.ultra}</div><div class="per">${v.ultraSub}</div></div>
-    <ul>${["Tout ce qui est dans Pro", "<b>SAM connecté à tes cours, à tes notes et aux 4 applications</b>", "Stylet partout et whiteboard pour chaque chapitre", "Comptes parents dans Mieseg", "Clés d’API illimitées et bêtas en avant-première"].map(li).join("")}</ul>
+    <ul>${["Tout ce qui est dans Pro", "<b>SAM connecté à tes cours, à tes notes et aux 4 applications</b>", "Stylet partout et whiteboard pour chaque chapitre", "<b>Agenda Outlook et rappels</b> : SAM planifie tes révisions dans ton calendrier", "Comptes parents dans Mieseg", "Clés d’API illimitées et bêtas en avant-première"].map(li).join("")}</ul>
     ${btn("ultra", "Choisir Ultra", "")}
   </article>`;
 }
