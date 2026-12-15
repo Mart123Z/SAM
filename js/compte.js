@@ -12,7 +12,7 @@ import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWith
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp, collection, getDocs, query, orderBy, limit }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { samSVG, samState } from "./sam.js?v=1";
-import { PRICES, PAY, PORTAL } from "./offres.js?v=1";
+import { PRICES, PAY, PORTAL } from "./offres.js?v=2";
 import { createGate, isStudentEmail } from "./connexion.js?v=1";
 
 const DOMAIN = "fiches-ieseg.example.com";   // même règle qu'Admifreeble : identifiant + adresse fictive

@@ -1,7 +1,7 @@
 /* SAM — site vitrine : menu, apparitions, mascotte, plans et flèche qui suit le scroll. */
 import { samSVG, samState } from "./sam.js?v=1";
 
-import { PRICES, PAY, FREE_URL } from "./offres.js?v=1";
+import { PRICES, PAY, FREE_URL } from "./offres.js?v=2";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
