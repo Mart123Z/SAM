@@ -68,13 +68,13 @@ function planCards(p) {
   <article class="plan pro">
     <div><div class="label">SAM</div><h3>Pro</h3></div>
     <div><div class="price">${v.pro}</div><div class="per">${v.proSub}</div></div>
-    <ul>${["Tout ce qui est dans Free", "Stylet et notes sur les synthèses, simulateur de notes", "Examens blancs et révision sans limite dans Scrollib", "<b>SAM inclus</b> : à la voix, 5 clés d’API, 3 conversations sauvegardées"].map(li).join("")}</ul>
+    <ul>${["Tout ce qui est dans Free", "Stylet et notes sur les synthèses, simulateur de notes", "Examens blancs et révision sans limite dans Scrollib", "<b>SAM inclus</b> : il répond à partir de tes cours et crée fiches, flashcards et QCM (5 clés d’API, 3 conversations gardées)"].map(li).join("")}</ul>
     ${btn("pro", "Choisir Pro", "btn-line")}
   </article>
   <article class="plan ultra">
     <div><div class="label">SAM <span class="tag">LE PLUS COMPLET</span></div><h3>Ultra</h3></div>
     <div><div class="price">${v.ultra}</div><div class="per">${v.ultraSub}</div></div>
-    <ul>${["Tout ce qui est dans Pro", "<b>SAM connecté à tes cours, à tes notes et aux 4 applications</b>", "Stylet partout et whiteboard pour chaque chapitre", "<b>Agenda Outlook et rappels</b> : SAM planifie tes révisions dans ton calendrier", "Comptes parents dans Mieseg", "Clés d’API illimitées et bêtas en avant-première"].map(li).join("")}</ul>
+    <ul>${["Tout ce qui est dans Pro", "<b>Ton agenda Outlook et tes rappels</b> : SAM planifie tes révisions et tes devoirs dans ton calendrier", "<b>SAM complet</b> : à la voix, avec les exercices et examens corrigés, tes notes et ta progression", "Stylet partout et whiteboard pour chaque chapitre", "Comptes parents dans Mieseg", "Clés d’API illimitées, 10 conversations gardées, bêtas en avant-première"].map(li).join("")}</ul>
     ${btn("ultra", "Choisir Ultra", "")}
   </article>`;
 }
